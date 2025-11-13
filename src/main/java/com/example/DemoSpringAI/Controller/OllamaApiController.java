@@ -119,7 +119,7 @@ public class OllamaApiController {
 	@PostMapping("/api/product")
 	public List<Document> getProducts(@RequestParam String text)
 	{
-		 return vectorStore.similaritySearch(SearchRequest.builder().topK(2).build());
+		 return vectorStore.similaritySearch(SearchRequest.builder().build());
 	}
 	
 	

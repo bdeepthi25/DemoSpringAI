@@ -57,10 +57,16 @@
 		    <groupId>org.springframework.ai</groupId>
 		    <artifactId>spring-ai-advisors-vector-store</artifactId>
 		</dependency>
+		<!-- Redis Vector Store support -->
+    	<dependency>
+		  <groupId>org.springframework.ai</groupId>
+		  <artifactId>spring-ai-starter-vector-store-redis</artifactId>
+		</dependency>
 		
+		<!-- Redis Java Client -->
 		<dependency>
-		    <groupId>org.springframework.ai</groupId>
-		    <artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
+		  <groupId>org.springframework.boot</groupId>
+		  <artifactId>spring-boot-starter-data-redis</artifactId>
 		</dependency>
 
 	</dependencies>
