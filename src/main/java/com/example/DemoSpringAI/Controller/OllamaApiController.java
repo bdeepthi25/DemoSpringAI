@@ -3,9 +3,11 @@ package com.example.DemoSpringAI.Controller;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -123,29 +125,19 @@ public class OllamaApiController {
 	}
 	
 	
+
+	@PostMapping("api/ask")
+	public String getAnwerUsingRAG(@RequestParam String query)
+	{
+			return chatClient
+					.prompt(query)
+					.advisors(new QuestionAnswerAdvisor(vectorStore))
+					.call()
+					.content();
+	}
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
 	
 	
 	

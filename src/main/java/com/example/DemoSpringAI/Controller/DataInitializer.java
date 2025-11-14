@@ -45,6 +45,8 @@ public class DataInitializer {
 					continue;
 				Document doc = new Document(block.trim());
 				documents.add(doc);
+				 System.out.println("----");
+				 System.out.println(block);
 			}
 		
 			vectorStore.add(documents);		
